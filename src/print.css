@@ -1,0 +1,323 @@
+/* ============================================================================
+ * src/print.css —— 碳舵报告打印样式（方案 A：纯浏览器，零依赖）
+ *
+ * 解决四个问题：
+ *   1. 字体与乱码   中英文混排用分层字体栈，数学式用真上下标而非 Unicode 字符
+ *   2. 表格错位     table-layout: fixed + 显式列宽，长表跨页重复表头
+ *   3. 精确分页     由 engine/paginate.js 切页，这里只定义页尺寸与不可切元素
+ *   4. 页码         每页底部由 .page-no 元素承担（JS 填数字，CSS 只定位）
+ *
+ * 单位约定：版面一律用 mm，字体用 pt。这样打印与预览一致。
+ * ==========================================================================*/
+
+/* ---------- 页面几何（A4，四边留白）---------- */
+@page {
+  size: A4 portrait;
+  margin: 0;                   /* 留白由 .sheet 的内边距承担，便于页码贴边 */
+}
+
+:root {
+  /* A4 = 210 × 297 mm
+   * 纸张高度取 296.5mm 而非 297：浏览器把 mm 换算成 px 时有舍入，
+   * 正好 297mm 会让每张 .sheet 溢出零点几像素，累积到十几页后
+   * 浏览器会多切出一页（实测 PDF 12 页 vs 预期 11 页），
+   * 且此后所有页码都错位。留 0.5mm 余量即可稳定。 */
+  --a4-w: 210mm;
+  --a4-h: 296.5mm;
+  --paper-h: 297mm;   /* 真实纸张高度，仅作参考 */
+  /* 页内边距：上 18 / 右 16 / 下 16 / 左 16 */
+  --pad-t: 18mm;
+  --pad-r: 16mm;
+  --pad-b: 16mm;
+  --pad-l: 16mm;
+  /* 可用区 */
+  --content-w: calc(var(--a4-w) - var(--pad-l) - var(--pad-r));   /* 178mm */
+  --content-h: calc(var(--a4-h) - var(--pad-t) - var(--pad-b));   /* 263mm */
+  /* 页码条高度（从内容区里扣掉）*/
+  --foot-h: 8mm;
+
+  --ink: #1a1a1a;
+  --ink-2: #555;
+  --ink-3: #888;
+  --rule: #c9d1d9;
+  --accent: #1f5f8b;
+  --warn-bg: #fff8e1;
+  --warn-line: #e0a800;
+  --ok-bg: #eef7ee;
+  --ok-line: #2e7d32;
+}
+
+/* ---------- 字体栈：分层，避免中英混排乱码 ---------- */
+/*
+ * 顺序很重要：先中文字体（它们也含拉丁字母），
+ * 再退回纯拉丁字体。等宽单独给数字与代码。
+ * 全部用系统字体，不嵌任何字体文件——这是零依赖的关键。
+ */
+.report,
+.report * {
+  font-family:
+    "Microsoft YaHei", "PingFang SC", "Hiragino Sans GB",   /* 中文优先 */
+    "Source Han Sans SC", "Noto Sans CJK SC",
+    "Segoe UI", "Helvetica Neue", Arial,                     /* 拉丁回退 */
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: geometricPrecision;
+}
+
+/* 数字、代码、公式用等宽，避免等宽字符被中文字体的全角数字顶替 */
+.report .num,
+.report .mono,
+.report code,
+.report .formula {
+  font-family: Consolas, "Cascadia Mono", "SF Mono", Menlo, monospace;
+  font-variant-numeric: tabular-nums;   /* 数字等宽，表格对齐 */
+}
+
+/* ---------- 纸张 ---------- */
+.report {
+  background: #f0f2f5;
+  margin: 0;
+  padding: 0;
+  color: var(--ink);
+  font-size: 10.5pt;
+  line-height: 1.55;
+}
+
+.sheet {
+  position: relative;
+  box-sizing: border-box;
+  width: var(--a4-w);
+  height: var(--a4-h);
+  padding: var(--pad-t) var(--pad-r) var(--pad-b) var(--pad-l);
+  background: #fff;
+  margin: 0 auto 8mm;
+  box-shadow: 0 1px 6px rgba(0,0,0,.12);
+  overflow: hidden;              /* 内容由分页引擎控制，纸面不溢出 */
+}
+
+.sheet-body {
+  box-sizing: border-box;
+  height: calc(var(--content-h) - var(--foot-h));
+  overflow: hidden;
+}
+
+/* ---------- 页码 ---------- */
+.page-no {
+  position: absolute;
+  left: var(--pad-l);
+  right: var(--pad-r);
+  bottom: var(--pad-b);
+  height: var(--foot-h);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 8.5pt;
+  color: var(--ink-3);
+  letter-spacing: .04em;
+  border-top: .3mm solid #e5e8ec;
+  padding-top: 2mm;
+}
+.page-no .cur { font-weight: 600; color: var(--ink-2); }
+
+/* ---------- 标题 ---------- */
+.report h1 {
+  font-size: 19pt;
+  line-height: 1.3;
+  margin: 0 0 2mm;
+  color: var(--ink);
+  font-weight: 700;
+}
+.report .doc-sub {
+  font-size: 9.5pt;
+  color: var(--ink-2);
+  margin: 0 0 6mm;
+  padding-bottom: 3mm;
+  border-bottom: .5mm solid var(--ink);
+}
+
+.report h2 {
+  font-size: 12.5pt;
+  margin: 6mm 0 2.5mm;
+  padding-bottom: 1.2mm;
+  border-bottom: .35mm solid var(--rule);
+  color: var(--accent);
+  font-weight: 700;
+  break-after: avoid;            /* 标题不孤立在页底 */
+  page-break-after: avoid;
+}
+.report h3 {
+  font-size: 11pt;
+  margin: 4mm 0 2mm;
+  color: var(--ink);
+  font-weight: 600;
+  break-after: avoid;
+  page-break-after: avoid;
+}
+.report h2:first-child,
+.report h3:first-child { margin-top: 0; }
+
+.report p { margin: 0 0 2.5mm; }
+
+/* ---------- 表格：固定布局 + 显式列宽，防止错位 ---------- */
+.report table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;           /* 关键：列宽锁定，长内容自动换行不挤歪 */
+  font-size: 9.5pt;
+  margin: 2mm 0 4mm;
+}
+.report thead { display: table-header-group; }   /* 长表跨页自动重复表头 */
+.report tfoot { display: table-footer-group; }
+
+.report th,
+.report td {
+  border: .25mm solid var(--rule);
+  padding: 1.4mm 2mm;
+  vertical-align: top;
+  word-break: break-word;        /* 长英文/数字串强制换行，不撑破列 */
+  overflow-wrap: anywhere;
+  hyphens: auto;
+}
+.report th {
+  background: #eef2f7;
+  font-weight: 600;
+  text-align: center;
+  /* 表头可换行：方案名很长（英文名可达 60+ 字符），nowrap 会横向溢出盖到隔壁列（实测 411px 挤进 113px 列） */
+  white-space: normal;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+}
+/* 数字列右对齐 + 等宽 */
+.report td.num,
+.report th.num { text-align: right; font-variant-numeric: tabular-nums; }
+.report td.c,
+.report th.c { text-align: center; }
+
+/* 表格行不被切断（小表用；长表由分页引擎按行切）*/
+.report tr { break-inside: avoid; page-break-inside: avoid; }
+
+/* ---------- 数学公式：真上下标，绝不用 Unicode 上下标字符 ---------- */
+/*
+ * 红线：正文禁止 ₂ ₄ ⁻¹ 这类 Unicode 上下标。
+ * 这里用 HTML 的 <sub>/<sup> 与 CSS 分式，保证：
+ *   · 打印出来是真上下标（基线偏移 + 缩小字号）
+ *   · 复制出去是普通字符序列，不会变成乱码方块
+ */
+.report sub,
+.report sup {
+  font-size: 70%;
+  line-height: 0;
+  position: relative;
+  vertical-align: baseline;
+}
+.report sup { top: -0.48em; }
+.report sub { bottom: -0.22em; }
+
+/* 分式：用 flex + 上边框，不依赖字体里的分数连字 */
+.report .frac {
+  display: inline-flex;
+  flex-direction: column;
+  vertical-align: middle;
+  text-align: center;
+  font-size: .92em;
+  line-height: 1.15;
+  margin: 0 .18em;
+}
+.report .frac > .num-r {
+  padding: 0 .3em .12em;
+  border-bottom: .22mm solid currentColor;
+}
+.report .frac > .den-r { padding: .12em .3em 0; }
+
+/* 公式块 */
+.report .formula {
+  display: block;
+  background: #f5f7f9;
+  border-left: .8mm solid var(--accent);
+  padding: 2mm 3mm;
+  margin: 2mm 0 3mm;
+  font-size: 9pt;
+  line-height: 1.7;
+  word-break: break-word;
+}
+
+/* ---------- 提示框 ---------- */
+.report .callout {
+  break-inside: avoid;
+  page-break-inside: avoid;
+  padding: 2.5mm 3mm;
+  margin: 3mm 0;
+  font-size: 9.5pt;
+  border-left: .9mm solid var(--rule);
+  background: #f7f9fb;
+}
+.report .callout.warn { background: var(--warn-bg); border-left-color: var(--warn-line); }
+.report .callout.ok { background: var(--ok-bg); border-left-color: var(--ok-line); }
+.report .callout b { color: var(--ink); }
+
+/* ---------- KPI 卡片 ---------- */
+.report .kpi {
+  display: flex;
+  gap: 3mm;
+  margin: 2mm 0 4mm;
+  break-inside: avoid;
+}
+.report .kpi > div {
+  flex: 1 1 0;
+  border: .25mm solid var(--rule);
+  padding: 2.5mm;
+  text-align: center;
+  background: #fafbfc;
+}
+.report .kpi .k-label { font-size: 8.5pt; color: var(--ink-2); display: block; }
+.report .kpi .k-value {
+  display: block;
+  font-size: 14pt;
+  font-weight: 700;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+  margin-top: 1mm;
+}
+.report .kpi .k-unit { font-size: 8pt; color: var(--ink-3); }
+
+/* ---------- 列表 ---------- */
+.report ul, .report ol { margin: 1mm 0 3mm; padding-left: 6mm; }
+.report li { margin: 0 0 1.2mm; }
+.report ul.tight li { margin-bottom: .6mm; }
+
+/* ---------- 页脚说明 ---------- */
+.report .doc-foot-note {
+  margin-top: 4mm;
+  padding-top: 2mm;
+  border-top: .25mm solid var(--rule);
+  font-size: 8.5pt;
+  color: var(--ink-3);
+  line-height: 1.5;
+}
+
+/* ---------- 屏幕预览辅助（不影响打印）---------- */
+@media screen {
+  .report { padding: 8mm 0 20vh; }
+  .toolbar { position: sticky; top: 0; z-index: 10; background: #1f2937; color: #fff;
+             padding: 10px 16px; display: flex; gap: 10px; align-items: center;
+             font: 13px/1.4 system-ui, sans-serif; }
+  .toolbar button { padding: 6px 14px; border: 0; border-radius: 4px; cursor: pointer;
+                    background: #3b82f6; color: #fff; font-size: 13px; }
+  .toolbar button:hover { background: #2563eb; }
+  .toolbar .stat { margin-left: auto; opacity: .8; font-size: 12px; }
+}
+
+/* ---------- 打印时 ---------- */
+@media print {
+  .report { background: #fff; padding: 0; }
+  .sheet {
+    margin: 0;
+    box-shadow: none;
+    break-after: page;            /* 每张 .sheet 后强制分页 */
+    page-break-after: always;
+  }
+  .sheet:last-child { break-after: auto; page-break-after: auto; }
+  .toolbar { display: none !important; }
+  /* 打印时不显示滚动条与背景色块外的装饰 */
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
