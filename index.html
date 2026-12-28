@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="zh-CN" translate="no" class="notranslate">
+<head>
+<meta charset="utf-8">
+<!-- 禁止浏览器 / 系统级「自动翻译此页面」：本应用自带中英切换，
+     被机器翻译会把英文界面翻回中文。translate=no + notranslate 是页面级标记，
+     换任何电脑、任何浏览器都随文件走，不依赖本机设置。 -->
+<meta name="google" content="notranslate">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>碳舵 CarbonHelm · 三轨碳合规决策台</title>
+<link rel="stylesheet" href="ui/styles.css">
+<!-- 报告打印样式：A4 几何、KPI 卡、表格边框、页码。不加载它，报告预览就是裸 HTML，且与导出件不一致。 -->
+<link rel="stylesheet" href="src/print.css">
+</head>
+<body>
+<div class="app">
+
+  <!-- 品牌 -->
+  <div class="brand">
+    <span class="brand-mark">◈</span>
+    <span data-i18n="app.name">碳舵</span>
+    <span class="brand-sub">CarbonHelm</span>
+  </div>
+
+  <!-- 顶栏 -->
+  <div class="topbar">
+    <div class="breadcrumb" id="breadcrumb"></div>
+    <div class="topbar-actions">
+      <span class="badge" id="data-version" title="数据版本">—</span>
+      <span class="badge" id="market-asof" title="市场数据时效" style="display:none">—</span>
+      <div class="lang-switch">
+        <button data-lang="zh" class="on">中</button>
+        <button data-lang="en">EN</button>
+      </div>
+      <button class="btn ghost sm" id="btn-help" title="帮助">?</button>
+    </div>
+  </div>
+
+  <!-- 左侧导航 -->
+  <nav class="nav" id="nav"></nav>
+
+  <!-- 内容区 -->
+  <main class="view" id="view-root"></main>
+
+</div>
+
+<!-- 底栏（固定在内容区底部，随内容滚动） -->
+<div class="foot">
+  <span data-i18n="app.disclaimer">本工具输出为决策辅助，不构成合规意见。</span>
+  <span>
+    <span data-i18n="app.dataVersion">数据版本</span>：<span id="foot-version">—</span>
+  </span>
+</div>
+
+<!-- ============================================================
+     脚本加载顺序（有依赖，不能乱）
+     1) 数据 → 2) 引擎基础 → 3) 引擎模块 → 4) UI 基础 → 5) 组件 → 6) 视图 → 7) 入口
+     ============================================================ -->
+
+<!-- 1. 数据 -->
+<script src="src/data.js"></script>
+<script src="src/schema.js"></script>
+<!-- 市场行情快照 + 受控覆盖（没有这个文件 / 文件里没值 → 自动回退静态参考值） -->
+<script src="src/live-market.js"></script>
+<script src="src/market-apply.js"></script>
+
+<!-- 2. 引擎基础层 -->
+<script src="engine/store.js"></script>
+<script src="engine/scale.js"></script>
+<script src="engine/performance.js"></script>
+<script src="engine/calc.js"></script>
+<script src="engine/api.js"></script>
+<script src="engine/formula.js"></script>
+<script src="engine/core.js"></script>
+<script src="engine/paginate.js"></script>
+
+<!-- 3. 引擎模块（20 个） -->
+<script src="engine/modules.js"></script>
+<script src="engine/m1.js"></script>
+<script src="engine/m1b.js"></script>
+<script src="engine/m1c.js"></script>
+<script src="engine/m1d.js"></script>
+<script src="engine/m1e.js"></script>
+<script src="engine/m2.js"></script>
+<script src="engine/m2b.js"></script>
+<script src="engine/m2c.js"></script>
+<script src="engine/m2d.js"></script>
+<script src="engine/m3.js"></script>
+<script src="engine/m3b.js"></script>
+<script src="engine/m3c.js"></script>
+<script src="engine/m3d.js"></script>
+<script src="engine/m4.js"></script>
+<script src="engine/m4b.js"></script>
+<script src="engine/m4c.js"></script>
+<script src="engine/m5.js"></script>
+<script src="engine/m5b.js"></script>
+<script src="engine/m5c.js"></script>
+<script src="engine/m5d.js"></script>
+<script src="engine/m6.js"></script>
+
+<!-- 4. UI 基础 -->
+<script src="ui/ai-config.example.js"></script>
+<script src="ui/ai-config.js" onerror="void 0"></script>
+<script src="ui/fmt.js"></script>
+<script src="ui/lang/zh.js"></script>
+<script src="ui/lang/en.js"></script>
+<!-- 中文→英文文本词典（整句精确匹配） + 数字模板规则 -->
+<script src="ui/lang/zh2en.js"></script>
+<script src="ui/i18n.js"></script>
+<script src="ui/state.js"></script>
+<script src="ui/router.js"></script>
+
+<!-- 5. 组件 -->
+<script src="ui/components/warning-banner.js"></script>
+<script src="ui/components/trace-drawer.js"></script>
+<script src="ui/components/stat-card.js"></script>
+<script src="ui/components/compare-table.js"></script>
+<script src="ui/components/scenario-panel.js"></script>
+<script src="ui/components/ai-panel.js"></script>
+<script src="ui/ai.js"></script>
+
+<!-- 6. 视图 -->
+<script src="ui/views/home.js"></script>
+<script src="ui/views/m1-voyage.js"></script>
+<script src="ui/views/m1-annual.js"></script>
+<script src="ui/views/m1-tracks.js"></script>
+<script src="ui/views/m1-trace.js"></script>
+<script src="ui/views/m1-assume.js"></script>
+<script src="ui/views/m2-library.js"></script>
+<script src="ui/views/m2-compare.js"></script>
+<script src="ui/views/m2-diff.js"></script>
+<script src="ui/views/m2-preset.js"></script>
+<script src="ui/views/m3-deficit.js"></script>
+<script src="ui/views/m3-choose.js"></script>
+<script src="ui/views/m3-pool.js"></script>
+<script src="ui/views/m3-advice.js"></script>
+<script src="ui/views/m4-report.js"></script>
+<script src="ui/views/m4-compare.js"></script>
+<script src="ui/views/m4-export.js"></script>
+<script src="ui/views/m5-calendar.js"></script>
+<script src="ui/views/m5-api.js"></script>
+<script src="ui/map-routes-fix.js"></script>
+<script src="ui/views/map-world.js"></script>
+<script src="ui/views/ai-chat.js"></script>
+<script src="ui/views/fleet.js"></script>
+<script src="ui/views/fleet-report.js"></script>
+<script src="ui/views/db-ships.js"></script>
+<script src="ui/views/db-routes.js"></script>
+<script src="ui/views/db-ports.js"></script>
+<script src="ui/views/db-fuels.js"></script>
+<script src="ui/views/db-regparams.js"></script>
+<script src="ui/views/db-geo.js"></script>
+
+<!-- 7. 入口（必须最后） -->
+<script src="ui/app.js"></script>
+
+</body>
+</html>
