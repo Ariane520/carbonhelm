@@ -78,8 +78,8 @@
       } catch (e) { /* ignore */ }
       this._syncingHash = false;
 
-      // 更新导航高亮与面包屑
-      this._syncNav(r.nav);
+      // 更新导航高亮与面包屑（高亮按路由精确匹配，见 _syncNav）
+      this._syncNav(r.nav, key);
       this._syncCrumb(key);
 
       // 渲染
@@ -122,9 +122,20 @@
       this.go(key, params);
     },
 
-    _syncNav(navKey) {
-      document.querySelectorAll('.nav-item').forEach(el => {
-        el.classList.toggle('on', el.getAttribute('data-nav') === navKey);
+    _syncNav(navKey, routeKey) {
+      // 先按「路由」精确匹配：数据与工具下六个库共用 data-nav="db"，按分组点亮会六个一起亮。
+      // 路由本身不在导航里（如 m1.annual / m2.compare / m3.choose）时，退回按分组 data-nav 点亮。
+      const items = document.querySelectorAll('.nav-item');
+      let hitRoute = false;
+      if (routeKey) {
+        items.forEach(el => {
+          if (el.getAttribute('data-route') === routeKey) hitRoute = true;
+        });
+      }
+      items.forEach(el => {
+        const on = hitRoute ? (el.getAttribute('data-route') === routeKey)
+                            : (el.getAttribute('data-nav') === navKey);
+        el.classList.toggle('on', on);
       });
     },
 

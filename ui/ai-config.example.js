@@ -30,7 +30,10 @@
  * 可调项
  * ============================================================
  *
- *   endpoint   接口地址。默认 DeepSeek 官方端点。
+ *   proxyUrl   服务端代理地址（腾讯云函数 URL）。**推荐**：填了它，本站就不需要任何 Key ——
+ *              云函数在服务端加 Authorization，浏览器与仓库都不含密钥。
+ *              留空则只能靠本机填的 apiKey 直连 DeepSeek。
+ *   endpoint   接口地址。默认 DeepSeek 官方端点（仅「自备 Key 直连」时用到）。
  *              换成别的 OpenAI 兼容服务也行，只要支持 /chat/completions
  *   model      模型名。deepseek-flash 便宜快，deepseek-v4-pro 更会讲
  *   apiKey     你的 Key
@@ -42,6 +45,7 @@
  */
 
 window.AI_CONFIG = {
+  proxyUrl: '',                     // 服务端代理（腾讯云函数 URL）；填了它就不需要 apiKey
   endpoint: 'https://api.deepseek.com/chat/completions',
   model: 'deepseek-flash',
   apiKey: '',

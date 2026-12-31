@@ -34,6 +34,7 @@
     endpoint: 'https://api.deepseek.com/chat/completions',
     model: 'deepseek-flash',
     apiKey: '',
+    proxyUrl: '',
     temperature: 0.35,
     maxTokens: 1600,
     stream: true,
@@ -78,9 +79,29 @@
     catch (e) { return { ok: false, message: e.message }; }
   }
 
+  /** 自己填了 Key（本机浏览器里填的，或 ui/ai-config.js 里填的） */
+  function hasOwnKey(cfg) {
+    const c = cfg || getConfig();
+    return !!(c.apiKey && String(c.apiKey).trim().length > 8);
+  }
+
+  /** 服务端代理地址（腾讯云函数 URL）——Key 只在云函数环境变量里，前端不含任何密钥 */
+  function proxyUrlOf(cfg) {
+    const c = cfg || getConfig();
+    const p = String(c.proxyUrl || '').trim();
+    return /^https?:\/\//i.test(p) ? p : '';
+  }
+
+  /** 走代理？（没有自备 Key，但有代理地址） */
+  function useProxy(cfg) {
+    const c = cfg || getConfig();
+    return !hasOwnKey(c) && !!proxyUrlOf(c);
+  }
+
+  /** 可用？（有自备 Key 或 有服务端代理） */
   function hasKey() {
     const c = getConfig();
-    return !!(c.apiKey && String(c.apiKey).trim().length > 8);
+    return hasOwnKey(c) || !!proxyUrlOf(c);
   }
 
   /** 脱敏显示，绝不把完整 Key 回显到界面或日志 */
@@ -444,13 +465,19 @@
     opts = opts || {};
     const cfg = getConfig();
 
-    if (!cfg.apiKey || String(cfg.apiKey).trim().length < 9) {
+    const own = hasOwnKey(cfg);
+    const proxy = proxyUrlOf(cfg);
+    if (!own && !proxy) {
       return {
         ok: false,
         code: 'NO_KEY',
-        message: '还没有配置 API Key。点上方「配置」填一个，或把 ui/ai-config.example.js 复制成 ui/ai-config.js 再填。',
+        message: '还没有配置 API Key（也没有可用的服务端代理）。点上方「配置」填一个，或把 ui/ai-config.example.js 复制成 ui/ai-config.js 再填。',
       };
     }
+    // 有自备 Key → 直连上游；没有 Key 但有代理 → 打云函数（Key 只在云函数里，本页不带任何密钥）
+    const reqUrl = own ? endpointOf(cfg) : proxy;
+    const reqHeaders = { 'Content-Type': 'application/json' };
+    if (own) reqHeaders['Authorization'] = 'Bearer ' + cfg.apiKey;
 
     const ctx = buildContext();
     const messages = [{ role: 'system', content: SYSTEM_PROMPT }];
@@ -478,7 +505,7 @@
       messages: messages,
       temperature: cfg.temperature != null ? cfg.temperature : DEFAULTS.temperature,
       max_tokens: maxTok,
-      stream: !!cfg.stream,
+      stream: own ? !!cfg.stream : false,   // 走代理时用非流式（云函数整段返回 JSON，最稳）
     };
 
     const ctrl = new AbortController();
@@ -489,12 +516,9 @@
 
     let res;
     try {
-      res = await fetch(endpointOf(cfg), {
+      res = await fetch(reqUrl, {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'Authorization': 'Bearer ' + cfg.apiKey,
-        },
+        headers: reqHeaders,
         body: JSON.stringify(body),
         signal: ctrl.signal,
       });
@@ -560,15 +584,15 @@
 
   /** 非流式单次请求（流式失败时的退路） */
   async function askOnceNonStream(messages, cfg, opts) {
+    const own2 = hasOwnKey(cfg);
+    const hdr2 = { 'Content-Type': 'application/json' };
+    if (own2) hdr2['Authorization'] = 'Bearer ' + cfg.apiKey;
     const ctrl2 = new AbortController();
     const t2 = setTimeout(() => ctrl2.abort(), cfg.timeoutMs || 60000);
     try {
-      const r2 = await fetch(endpointOf(cfg), {
+      const r2 = await fetch(own2 ? endpointOf(cfg) : proxyUrlOf(cfg), {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'Authorization': 'Bearer ' + cfg.apiKey,
-        },
+        headers: hdr2,
         body: JSON.stringify({
           model: cfg.model || DEFAULTS.model,
           messages: messages,
@@ -672,6 +696,9 @@
     saveUserConfig: saveUserConfig,
     clearUserConfig: clearUserConfig,
     hasKey: hasKey,
+    hasOwnKey: hasOwnKey,
+    proxyUrlOf: proxyUrlOf,
+    useProxy: useProxy,
     maskKey: maskKey,
     buildContext: buildContext,
     buildUserMessage: buildUserMessage,
