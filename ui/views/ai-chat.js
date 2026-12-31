@@ -56,6 +56,8 @@
     _statusBar() {
       const cfg = AI.getConfig();
       const has = AI.hasKey();
+      const own = (AI.hasOwnKey ? AI.hasOwnKey() : has);
+      const viaProxy = has && !own;
 
       const bar = document.createElement('div');
       bar.className = 'card mb-3';
@@ -69,8 +71,11 @@
       const txt = document.createElement('div');
       txt.style.cssText = 'flex:1;min-width:220px';
       txt.innerHTML = has
-        ? '<b>已就绪</b>　<span class="small dim">' +
-          Fmt.esc(cfg.model) + '　Key ' + Fmt.esc(AI.maskKey(cfg.apiKey)) + '</span>'
+        ? (viaProxy
+          ? '<b>已就绪</b>　<span class="small dim">' + Fmt.esc(cfg.model) +
+            '　服务端代理（页面里不含 Key）</span>'
+          : '<b>已就绪</b>　<span class="small dim">' +
+            Fmt.esc(cfg.model) + '　Key ' + Fmt.esc(AI.maskKey(cfg.apiKey)) + '</span>')
         : '<b>未配置 Key</b>　<span class="small dim">' +
           '点右边「配置」填入，或把 ui/ai-config.example.js 复制成 ui/ai-config.js</span>';
       bar.appendChild(txt);

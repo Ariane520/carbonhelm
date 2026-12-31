@@ -26,6 +26,15 @@
       if (!this._rows) {
         this._rows = d.rows || this._defaultRows();
       }
+      // 顺延单航次：航次表里「没在年度页手动改过（未 pin）」的字段跟着单航次草稿走。
+      // 单航次改了航线 / 燃料 / 月份 → 这里自动带入，不用重填；
+      // 在年度页改过某个字段 → 该字段 pin 住，不再被顺延覆盖。
+      const vdSync = AppState.getDraft('voyage') || {};
+      this._rows.forEach(r => {
+        if (!r.pinRoute && vdSync.routeId) r.routeId = vdSync.routeId;
+        if (!r.pinFuel && vdSync.fuel) r.fuel = vdSync.fuel;
+        if (!r.pinMonth && vdSync.month != null) r.month = vdSync.month;
+      });
       if (this._year == null) this._year = d.year || new Date().getFullYear();
       if (d.iceClass != null) this._iceClass = d.iceClass;
       if (d.isRfnbo != null) this._isRfnbo = d.isRfnbo;
@@ -132,9 +141,9 @@
       const TABS = [
         { k: 'm1',        label: '① 单航次', need: null },
         { k: 'm1.annual',  label: '② 年度汇总', need: 'M1.1' },
-        { k: 'm1.tracks',  label: '③ 三轨结果', need: 'M1.2' },
-        { k: 'm1.trace',   label: '④ 计算轨迹', need: 'M1.2' },
-        { k: 'm1.assume',  label: '⑤ 假设披露', need: 'M1.2' },
+        { k: 'm1.tracks',  label: '③ 三轨结果', need: 'M1.1' },
+        { k: 'm1.trace',   label: '④ 计算轨迹', need: 'M1.1' },
+        { k: 'm1.assume',  label: '⑤ 假设披露', need: 'M1.1' },
       ];
       const bar = document.createElement('div');
       bar.className = 'flex gap-2 mb-4';
@@ -224,6 +233,8 @@
         });
         selR.addEventListener('change', () => {
           row.routeId = selR.value;
+          row.pinRoute = true;
+          this._syncDraft();
           this._schedulePreview();
         });
         tdR.appendChild(selR);
@@ -255,6 +266,8 @@
         });
         selF.addEventListener('change', () => {
           row.fuel = selF.value;
+          row.pinFuel = true;
+          this._syncDraft();
           this._schedulePreview();
         });
         tdF.appendChild(selF);
@@ -272,6 +285,8 @@
         }
         selM.addEventListener('change', () => {
           row.month = Number(selM.value);
+          row.pinMonth = true;
+          this._syncDraft();
           this._schedulePreview();
         });
         tdM.appendChild(selM);
@@ -327,6 +342,7 @@
         this._rows.push({
           routeId: this._rows[0].routeId, times: 1,
           fuel: this._rows[0].fuel, month: 1, laden: true,
+          pinRoute: true, pinFuel: true, pinMonth: true,
         });
         this._syncDraft();
         this._rerender();
@@ -343,7 +359,8 @@
         this._rows = [];
         for (let m = 1; m <= 12; m++) {
           this._rows.push({
-            routeId: base.routeId, times: per, fuel: base.fuel, month: m, laden: base.laden !== false,
+            routeId: base.routeId, times: per, fuel: base.fuel, month: m,
+            laden: base.laden !== false, pinMonth: true,
           });
         }
         this._syncDraft();

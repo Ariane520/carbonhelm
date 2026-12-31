@@ -54,8 +54,11 @@
         '每个结果都能点开看它怎么来的。</p>';
       host.appendChild(head);
 
-      // 模块内 Tab
-      host.appendChild(this._tabs('m1'));
+      // 模块内 Tab（放进容器，算完单航次后 _refreshTabs() 立刻解锁 ②—⑤）
+      this._tabActive = 'm1';
+      this._tabHost = document.createElement('div');
+      host.appendChild(this._tabHost);
+      this._refreshTabs();
 
       // 左右分栏
       const grid = document.createElement('div');
@@ -77,23 +80,22 @@
       try { this._runPreview(); } catch (e) { console.warn('[M1.1] 首屏预览失败', e); }
     },
 
-    /** 模块内 Tab 条 */
+    /** 模块内 Tab 条：②—⑤ 都只要求已有 M1.1 单航次结果（不必先做年度汇总） */
     _tabs(active) {
       const TABS = [
-        { k: 'm1',      label: '① 单航次' },
-        { k: 'm1.annual', label: '② 年度汇总' },
-        { k: 'm1.tracks', label: '③ 三轨结果' },
-        { k: 'm1.trace',  label: '④ 计算轨迹' },
-        { k: 'm1.assume', label: '⑤ 假设披露' },
+        { k: 'm1',        label: '① 单航次',   need: null },
+        { k: 'm1.annual', label: '② 年度汇总', need: 'M1.1' },
+        { k: 'm1.tracks', label: '③ 三轨结果', need: 'M1.1' },
+        { k: 'm1.trace',  label: '④ 计算轨迹', need: 'M1.1' },
+        { k: 'm1.assume', label: '⑤ 假设披露', need: 'M1.1' },
       ];
       const bar = document.createElement('div');
       bar.className = 'flex gap-2 mb-4';
       TABS.forEach(t => {
         const b = document.createElement('button');
         b.className = 'btn sm' + (active === t.k ? ' primary' : '');
-        // 没有 M1.1 结果时，②—⑤ 灰显
-        const need = t.k !== 'm1' ? (t.k === 'm1.annual' ? 'M1.1' : 'M1.2') : null;
-        const enabled = !need || AppState.hasResult(need);
+        // 没有 M1.1 结果时，②—⑤ 灰显并加锁
+        const enabled = !t.need || AppState.hasResult(t.need);
         if (!enabled) {
           b.disabled = true;
           b.title = '请先完成上一步';
@@ -103,6 +105,14 @@
         bar.appendChild(b);
       });
       return bar;
+    },
+
+    /** 结果到位后重画 Tab 条（mount 时还没有 M1.1，算完必须立刻解锁，不能等重新进入页面） */
+    _refreshTabs() {
+      const host = this._tabHost;
+      if (!host) return;
+      host.innerHTML = '';
+      host.appendChild(this._tabs(this._tabActive || 'm1'));
     },
 
     /* ============================================================
@@ -132,7 +142,7 @@
         }),
         this._sizeControl(),
         this._number('建造年份', this._form.buildYear, 1950, 2035, 1, v => {
-          this._form.buildYear = v; this._schedulePreview();
+          this._form.buildYear = v; this._touch();
         }),
       ]));
 
@@ -143,11 +153,11 @@
           t: r.fromZh + ' → ' + r.toZh + '（' +
              Fmt.num(r.distanceNm, 0) + ' nm，' + (r.geoScope || '') + '）',
         })), this._form.routeId, v => {
-          this._form.routeId = v; this._schedulePreview();
+          this._form.routeId = v; this._touch();
         }),
         this._routeInfo(),
         this._select('燃料', DATA.fuels.items.map(f => ({ v: f.id, t: f.nameZh + '（' + f.id + '）' })),
-          this._form.fuel, v => { this._form.fuel = v; this._schedulePreview(); }),
+          this._form.fuel, v => { this._form.fuel = v; this._touch(); }),
         this._fuelInfo(),
       ]));
 
@@ -300,7 +310,7 @@
         this._form.size = v;
         rng.value = v;
         num.value = v;
-        this._schedulePreview();
+        this._touch();
       };
       rng.addEventListener('input', () => sync(Number(rng.value)));
       num.addEventListener('input', () => sync(Number(num.value)));
@@ -337,7 +347,7 @@
       rng.addEventListener('input', () => {
         this._form.speedKn = Number(rng.value);
         lbl.textContent = rng.value + ' kn　（设计 ' + vD + ' kn）';
-        this._schedulePreview();
+        this._touch();
       });
 
       wrap.appendChild(rng);
@@ -359,7 +369,7 @@
       sel.addEventListener('change', () => {
         this._form.month = Number(sel.value);
         this._form.monthExplicit = true;
-        this._schedulePreview();
+        this._touch();
       });
       return this._row('月份', sel);
     },
@@ -430,6 +440,12 @@
       next.appendChild(nb);
       host.appendChild(next);
       this._nextBtns = [b1, b2];
+    },
+
+    /** 表单一有改动就写回 voyage 草稿（年度汇总等下游要顺延读取，不能等点了「开始计算」） */
+    _touch() {
+      AppState.setDraft('voyage', Object.assign({}, this._form));
+      this._schedulePreview();
     },
 
     _schedulePreview(delay) {
@@ -548,6 +564,8 @@
       // 刷新下一步按钮可用性
       (this._nextBtns || []).forEach(b => { b.disabled = !AppState.hasResult('M1.1'); });
       if (this._saveBtn) this._saveBtn.disabled = false;
+      // 单航次结果已入 AppState：立刻把 ②—⑤ 的锁摘掉
+      this._refreshTabs();
     },
 
     /** 组装 M1.1 入参 */
@@ -582,6 +600,7 @@
       ['M1.2', 'M1.3', 'M1.4', 'M1.5', 'M3.1', 'M3.2', 'M3.3', 'M3.4', 'M4.1', 'M5.2']
         .forEach(k => AppState.clearResult(k));
       WarningBanner.global('ok', '单航次计算完成，可继续做年度汇总或看三轨结果');
+      this._refreshTabs();
       this._runPreview();
     },
 
@@ -654,6 +673,7 @@
 
     unmount() {
       clearTimeout(this._timer);
+      this._tabHost = null;
     },
   };
 
