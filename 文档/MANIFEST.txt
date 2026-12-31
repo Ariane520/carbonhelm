@@ -1,13 +1,13 @@
 碳舵 CarbonHelm —— 发布包清单
-生成时间：2026-12-31 13:10:27
+生成时间：2026-12-31 13:44:50
 版本：2.10
 
 文件数：105
-未压缩总大小：7802.6 KB
+未压缩总大小：7804.1 KB
 
 路径                                                                       字节  SHA256(16)
 ------------------------------------------------------------------------------------------------
-README.md                                                              8432  23ba9122924ddfa1
+README.md                                                              8864  d57426446d85bfed
 assets/geo/ne_50m_land.compact.json                                 1498885  4cb411d1c508df0c
 assets/geo/ne_50m_land.geojson                                      1636166  e874b27a51d14645
 assets/geo/ne_50m_land.js                                           1384243  6568f616f09eb6eb
@@ -98,16 +98,16 @@ ui/views/m4-report.js                                                  9739  818
 ui/views/m5-api.js                                                     9756  1dedcb32ce381c41
 ui/views/m5-calendar.js                                               12541  dd8053b23e3f9366
 ui/views/map-world.js                                                 75755  8a48f6c4708aa922
-使用说明.html                                                             20262  f2e008fc87565838
-使用说明.txt                                                               7084  0db47d67c7546235
+使用说明.html                                                             20451  5f20dc2670b9589a
+使用说明.txt                                                               7251  ae5158ff878be16b
 刷新市场行情.bat                                                              813  57cb698fb585d1d7
 启动碳舵-兼容模式.bat                                                           692  19aa39c144e38602
 启动碳舵.bat                                                               1273  ef64e893130f55ac
 文档/.gitignore                                                          1510  aa6300af00aac38c
-文档/UI技术手册.md                                                          38774  d7ee68c3675ca561
+文档/UI技术手册.md                                                          39512  7c40bc81135da1fc
 文档/UI设计规划.md                                                          83767  1efb886c45e5b852
 文档/接口契约.md                                                            32027  484ad2111336204f
-文档/文件清单.txt                                                            8492  bdb4d607fc28d49b
+文档/文件清单.txt                                                            8492  325a102ddef4241f
 文档/碳舵-CarbonHelm-功能纲目-给队友-20261223.md                                 29658  49388a6a98eedf33
 文档/碳舵数据库技术手册.md                                                     1126919  70d95d5d3deba615
 文档/碳舵计算引擎技术手册.md                                                     102293  e204fc4a8e355f0d

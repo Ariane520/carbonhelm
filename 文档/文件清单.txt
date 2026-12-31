@@ -6,7 +6,7 @@
 
 路径                                                                 字节
 ------------------------------------------------------------------------------
-README.md                                                            8432
+README.md                                                            8864
 assets\geo\ne_50m_land.compact.json                               1498885
 assets\geo\ne_50m_land.geojson                                    1636166
 assets\geo\ne_50m_land.js                                         1384243
@@ -97,15 +97,15 @@ ui\views\m4-report.js                                                9739
 ui\views\m5-api.js                                                   9756
 ui\views\m5-calendar.js                                             12541
 ui\views\map-world.js                                               75755
-使用说明.html                                                           20262
-使用说明.txt                                                             7084
+使用说明.html                                                           20451
+使用说明.txt                                                             7251
 刷新市场行情.bat                                                            813
 启动碳舵-兼容模式.bat                                                         692
 启动碳舵.bat                                                             1273
 文档\.gitignore                                                        1510
 文档\MANIFEST.json                                                    10815
 文档\MANIFEST.txt                                                     10496
-文档\UI技术手册.md                                                        38774
+文档\UI技术手册.md                                                        39512
 文档\UI设计规划.md                                                        83767
 文档\接口契约.md                                                          32027
 文档\文件清单.txt                                                          8492

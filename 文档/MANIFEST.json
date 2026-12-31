@@ -1,15 +1,15 @@
 {
  "name": "carbonhelm-full-v2.10",
  "version": "2.10",
- "generatedAt": "2026-12-31T13:10:27",
+ "generatedAt": "2026-12-31T13:44:50",
  "fileCount": 105,
- "totalBytes": 7989873,
+ "totalBytes": 7991399,
  "hasApiKey": false,
  "files": [
   {
    "path": "README.md",
-   "bytes": 8432,
-   "sha256_16": "23ba9122924ddfa1"
+   "bytes": 8864,
+   "sha256_16": "d57426446d85bfed"
   },
   {
    "path": "assets/geo/ne_50m_land.compact.json",
@@ -463,13 +463,13 @@
   },
   {
    "path": "使用说明.html",
-   "bytes": 20262,
-   "sha256_16": "f2e008fc87565838"
+   "bytes": 20451,
+   "sha256_16": "5f20dc2670b9589a"
   },
   {
    "path": "使用说明.txt",
-   "bytes": 7084,
-   "sha256_16": "0db47d67c7546235"
+   "bytes": 7251,
+   "sha256_16": "ae5158ff878be16b"
   },
   {
    "path": "刷新市场行情.bat",
@@ -493,8 +493,8 @@
   },
   {
    "path": "文档/UI技术手册.md",
-   "bytes": 38774,
-   "sha256_16": "d7ee68c3675ca561"
+   "bytes": 39512,
+   "sha256_16": "7c40bc81135da1fc"
   },
   {
    "path": "文档/UI设计规划.md",
@@ -509,7 +509,7 @@
   {
    "path": "文档/文件清单.txt",
    "bytes": 8492,
-   "sha256_16": "bdb4d607fc28d49b"
+   "sha256_16": "325a102ddef4241f"
   },
   {
    "path": "文档/碳舵-CarbonHelm-功能纲目-给队友-20261223.md",
