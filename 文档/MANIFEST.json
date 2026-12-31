@@ -1,0 +1,535 @@
+{
+ "name": "carbonhelm-full-v2.10",
+ "version": "2.10",
+ "generatedAt": "2026-12-31T13:10:27",
+ "fileCount": 105,
+ "totalBytes": 7989873,
+ "hasApiKey": false,
+ "files": [
+  {
+   "path": "README.md",
+   "bytes": 8432,
+   "sha256_16": "23ba9122924ddfa1"
+  },
+  {
+   "path": "assets/geo/ne_50m_land.compact.json",
+   "bytes": 1498885,
+   "sha256_16": "4cb411d1c508df0c"
+  },
+  {
+   "path": "assets/geo/ne_50m_land.geojson",
+   "bytes": 1636166,
+   "sha256_16": "e874b27a51d14645"
+  },
+  {
+   "path": "assets/geo/ne_50m_land.js",
+   "bytes": 1384243,
+   "sha256_16": "6568f616f09eb6eb"
+  },
+  {
+   "path": "docs/contract-data.json",
+   "bytes": 50648,
+   "sha256_16": "1c424430e65f6329"
+  },
+  {
+   "path": "engine/api.js",
+   "bytes": 30051,
+   "sha256_16": "ee47e762a4ca411f"
+  },
+  {
+   "path": "engine/calc.js",
+   "bytes": 25196,
+   "sha256_16": "ed446a26bd782f1e"
+  },
+  {
+   "path": "engine/core.js",
+   "bytes": 22425,
+   "sha256_16": "af0dad37a84eefa9"
+  },
+  {
+   "path": "engine/formula.js",
+   "bytes": 6122,
+   "sha256_16": "dfd835f9f501126e"
+  },
+  {
+   "path": "engine/m1.js",
+   "bytes": 28713,
+   "sha256_16": "b94c0a7dd5258867"
+  },
+  {
+   "path": "engine/m1b.js",
+   "bytes": 34020,
+   "sha256_16": "0a2728d68669d5e6"
+  },
+  {
+   "path": "engine/m1c.js",
+   "bytes": 16786,
+   "sha256_16": "9a1f5bea73ed285e"
+  },
+  {
+   "path": "engine/m1d.js",
+   "bytes": 14624,
+   "sha256_16": "8382205640249340"
+  },
+  {
+   "path": "engine/m1e.js",
+   "bytes": 17479,
+   "sha256_16": "7eed0e794bca5d22"
+  },
+  {
+   "path": "engine/m2.js",
+   "bytes": 12549,
+   "sha256_16": "3ba36491388df4a9"
+  },
+  {
+   "path": "engine/m2b.js",
+   "bytes": 22179,
+   "sha256_16": "672ba3b06349fc9f"
+  },
+  {
+   "path": "engine/m2c.js",
+   "bytes": 13090,
+   "sha256_16": "10f09abbde1c0108"
+  },
+  {
+   "path": "engine/m2d.js",
+   "bytes": 17659,
+   "sha256_16": "da85c09ab7318652"
+  },
+  {
+   "path": "engine/m3.js",
+   "bytes": 14119,
+   "sha256_16": "aec5fd0570417577"
+  },
+  {
+   "path": "engine/m3b.js",
+   "bytes": 22795,
+   "sha256_16": "58c09e73b1134ada"
+  },
+  {
+   "path": "engine/m3c.js",
+   "bytes": 22171,
+   "sha256_16": "af8de69406d2aa4b"
+  },
+  {
+   "path": "engine/m3d.js",
+   "bytes": 21642,
+   "sha256_16": "777595e3ed3ff2e5"
+  },
+  {
+   "path": "engine/m4.js",
+   "bytes": 25526,
+   "sha256_16": "20bc7d5e4aeff010"
+  },
+  {
+   "path": "engine/m4b.js",
+   "bytes": 15259,
+   "sha256_16": "d2477e51ada89c30"
+  },
+  {
+   "path": "engine/m4c.js",
+   "bytes": 21050,
+   "sha256_16": "873d2f59d4ed56bb"
+  },
+  {
+   "path": "engine/m5.js",
+   "bytes": 11933,
+   "sha256_16": "40be836aff718de6"
+  },
+  {
+   "path": "engine/m5b.js",
+   "bytes": 19937,
+   "sha256_16": "d918009a2d2dfceb"
+  },
+  {
+   "path": "engine/m5c.js",
+   "bytes": 15970,
+   "sha256_16": "5320b2149818e52d"
+  },
+  {
+   "path": "engine/m5d.js",
+   "bytes": 16630,
+   "sha256_16": "fcb3091c618c0335"
+  },
+  {
+   "path": "engine/m6.js",
+   "bytes": 43869,
+   "sha256_16": "351719cbd43d3635"
+  },
+  {
+   "path": "engine/modules.js",
+   "bytes": 14731,
+   "sha256_16": "bdd4165ac455ebed"
+  },
+  {
+   "path": "engine/paginate.js",
+   "bytes": 20540,
+   "sha256_16": "540cdb450d260ab0"
+  },
+  {
+   "path": "engine/performance.js",
+   "bytes": 33284,
+   "sha256_16": "1d1b3bfcd625ea95"
+  },
+  {
+   "path": "engine/scale.js",
+   "bytes": 16737,
+   "sha256_16": "a7366cfea6d9710a"
+  },
+  {
+   "path": "engine/store.js",
+   "bytes": 36045,
+   "sha256_16": "694af2290cd39a2a"
+  },
+  {
+   "path": "index.html",
+   "bytes": 6292,
+   "sha256_16": "18e89e72e125664d"
+  },
+  {
+   "path": "launch.ps1",
+   "bytes": 2358,
+   "sha256_16": "3c2ddad9d2880434"
+  },
+  {
+   "path": "src/data.js",
+   "bytes": 468169,
+   "sha256_16": "118af3b584e7e4ad"
+  },
+  {
+   "path": "src/live-market.js",
+   "bytes": 2000,
+   "sha256_16": "1b9b5b48595d1b0a"
+  },
+  {
+   "path": "src/market-apply.js",
+   "bytes": 4436,
+   "sha256_16": "557fc4b8674be581"
+  },
+  {
+   "path": "src/print.css",
+   "bytes": 9992,
+   "sha256_16": "dc3ae63fd3410613"
+  },
+  {
+   "path": "src/schema.js",
+   "bytes": 104453,
+   "sha256_16": "21658a192eebe3d4"
+  },
+  {
+   "path": "tools/fetch-market.py",
+   "bytes": 9354,
+   "sha256_16": "b5fced831790a868"
+  },
+  {
+   "path": "ui/ai-config.example.js",
+   "bytes": 2676,
+   "sha256_16": "bfc2aa95d61a4a6d"
+  },
+  {
+   "path": "ui/ai-config.js",
+   "bytes": 1803,
+   "sha256_16": "3a40694cc4ec30dc"
+  },
+  {
+   "path": "ui/ai.js",
+   "bytes": 27400,
+   "sha256_16": "c98c5fdd32641db0"
+  },
+  {
+   "path": "ui/app.js",
+   "bytes": 8003,
+   "sha256_16": "abfe048aeadc3827"
+  },
+  {
+   "path": "ui/components/ai-panel.js",
+   "bytes": 4438,
+   "sha256_16": "4c334f75931ad210"
+  },
+  {
+   "path": "ui/components/compare-table.js",
+   "bytes": 3863,
+   "sha256_16": "f9231133336cd6af"
+  },
+  {
+   "path": "ui/components/scenario-panel.js",
+   "bytes": 4868,
+   "sha256_16": "9f5c0eb0f7f7fd2f"
+  },
+  {
+   "path": "ui/components/stat-card.js",
+   "bytes": 2869,
+   "sha256_16": "8007b432f2095757"
+  },
+  {
+   "path": "ui/components/trace-drawer.js",
+   "bytes": 5681,
+   "sha256_16": "b75b310be668d2c0"
+  },
+  {
+   "path": "ui/components/warning-banner.js",
+   "bytes": 2348,
+   "sha256_16": "051d69f0900e8826"
+  },
+  {
+   "path": "ui/fmt.js",
+   "bytes": 4410,
+   "sha256_16": "8f01bf2c25348a0c"
+  },
+  {
+   "path": "ui/i18n.js",
+   "bytes": 18558,
+   "sha256_16": "381f9a1d41e5e72e"
+  },
+  {
+   "path": "ui/lang/en.js",
+   "bytes": 5546,
+   "sha256_16": "58d3219424879265"
+  },
+  {
+   "path": "ui/lang/zh.js",
+   "bytes": 5995,
+   "sha256_16": "7f559d45b6037d07"
+  },
+  {
+   "path": "ui/lang/zh2en.js",
+   "bytes": 166955,
+   "sha256_16": "051dcf4b69b31f0a"
+  },
+  {
+   "path": "ui/map-routes-fix.js",
+   "bytes": 21188,
+   "sha256_16": "81cc46b58c5e6b4c"
+  },
+  {
+   "path": "ui/router.js",
+   "bytes": 7213,
+   "sha256_16": "b6a5381e8c6a87f6"
+  },
+  {
+   "path": "ui/state.js",
+   "bytes": 2312,
+   "sha256_16": "4401fec2446ff3db"
+  },
+  {
+   "path": "ui/styles.css",
+   "bytes": 14206,
+   "sha256_16": "f3b133168d885a97"
+  },
+  {
+   "path": "ui/views/ai-chat.js",
+   "bytes": 17918,
+   "sha256_16": "5e560b9027dec49b"
+  },
+  {
+   "path": "ui/views/db-fuels.js",
+   "bytes": 3152,
+   "sha256_16": "70fa8145f84eb825"
+  },
+  {
+   "path": "ui/views/db-geo.js",
+   "bytes": 14023,
+   "sha256_16": "b7b93c6d68a59bb0"
+  },
+  {
+   "path": "ui/views/db-ports.js",
+   "bytes": 3033,
+   "sha256_16": "e96aedada81f2fa5"
+  },
+  {
+   "path": "ui/views/db-regparams.js",
+   "bytes": 3666,
+   "sha256_16": "55511ca5ce6f5ed2"
+  },
+  {
+   "path": "ui/views/db-routes.js",
+   "bytes": 8178,
+   "sha256_16": "daf44586ef52f2b3"
+  },
+  {
+   "path": "ui/views/db-ships.js",
+   "bytes": 11749,
+   "sha256_16": "47111b9aca902edb"
+  },
+  {
+   "path": "ui/views/fleet-report.js",
+   "bytes": 9622,
+   "sha256_16": "87b68bd6a6984897"
+  },
+  {
+   "path": "ui/views/fleet.js",
+   "bytes": 18126,
+   "sha256_16": "5947fa86546f4c3c"
+  },
+  {
+   "path": "ui/views/home.js",
+   "bytes": 9179,
+   "sha256_16": "8ed8e1525dab8b1d"
+  },
+  {
+   "path": "ui/views/m1-annual.js",
+   "bytes": 20765,
+   "sha256_16": "1d4973b80578bb5b"
+  },
+  {
+   "path": "ui/views/m1-assume.js",
+   "bytes": 8377,
+   "sha256_16": "c6fcfb33896fafc0"
+  },
+  {
+   "path": "ui/views/m1-trace.js",
+   "bytes": 9732,
+   "sha256_16": "ec9b42c0c743b653"
+  },
+  {
+   "path": "ui/views/m1-tracks.js",
+   "bytes": 24422,
+   "sha256_16": "cda4b5c739dc8e60"
+  },
+  {
+   "path": "ui/views/m1-voyage.js",
+   "bytes": 27555,
+   "sha256_16": "8d5ab6356cd55c29"
+  },
+  {
+   "path": "ui/views/m2-compare.js",
+   "bytes": 10691,
+   "sha256_16": "293ea539611ca98a"
+  },
+  {
+   "path": "ui/views/m2-diff.js",
+   "bytes": 8036,
+   "sha256_16": "1000a842f956fecc"
+  },
+  {
+   "path": "ui/views/m2-library.js",
+   "bytes": 8673,
+   "sha256_16": "5e9d53fabcf460a2"
+  },
+  {
+   "path": "ui/views/m2-preset.js",
+   "bytes": 11296,
+   "sha256_16": "b5ef345e7473b5f6"
+  },
+  {
+   "path": "ui/views/m3-advice.js",
+   "bytes": 10855,
+   "sha256_16": "539df9e439f72c74"
+  },
+  {
+   "path": "ui/views/m3-choose.js",
+   "bytes": 12273,
+   "sha256_16": "92f6df79576fb324"
+  },
+  {
+   "path": "ui/views/m3-deficit.js",
+   "bytes": 7106,
+   "sha256_16": "f22a73bb063f0c42"
+  },
+  {
+   "path": "ui/views/m3-pool.js",
+   "bytes": 13415,
+   "sha256_16": "97b8915e40a61eee"
+  },
+  {
+   "path": "ui/views/m4-compare.js",
+   "bytes": 7842,
+   "sha256_16": "8f8cf2dd95ba580d"
+  },
+  {
+   "path": "ui/views/m4-export.js",
+   "bytes": 17405,
+   "sha256_16": "3bf05932779ac5c6"
+  },
+  {
+   "path": "ui/views/m4-report.js",
+   "bytes": 9739,
+   "sha256_16": "818583063dca4930"
+  },
+  {
+   "path": "ui/views/m5-api.js",
+   "bytes": 9756,
+   "sha256_16": "1dedcb32ce381c41"
+  },
+  {
+   "path": "ui/views/m5-calendar.js",
+   "bytes": 12541,
+   "sha256_16": "dd8053b23e3f9366"
+  },
+  {
+   "path": "ui/views/map-world.js",
+   "bytes": 75755,
+   "sha256_16": "8a48f6c4708aa922"
+  },
+  {
+   "path": "使用说明.html",
+   "bytes": 20262,
+   "sha256_16": "f2e008fc87565838"
+  },
+  {
+   "path": "使用说明.txt",
+   "bytes": 7084,
+   "sha256_16": "0db47d67c7546235"
+  },
+  {
+   "path": "刷新市场行情.bat",
+   "bytes": 813,
+   "sha256_16": "57cb698fb585d1d7"
+  },
+  {
+   "path": "启动碳舵-兼容模式.bat",
+   "bytes": 692,
+   "sha256_16": "19aa39c144e38602"
+  },
+  {
+   "path": "启动碳舵.bat",
+   "bytes": 1273,
+   "sha256_16": "ef64e893130f55ac"
+  },
+  {
+   "path": "文档/.gitignore",
+   "bytes": 1510,
+   "sha256_16": "aa6300af00aac38c"
+  },
+  {
+   "path": "文档/UI技术手册.md",
+   "bytes": 38774,
+   "sha256_16": "d7ee68c3675ca561"
+  },
+  {
+   "path": "文档/UI设计规划.md",
+   "bytes": 83767,
+   "sha256_16": "1efb886c45e5b852"
+  },
+  {
+   "path": "文档/接口契约.md",
+   "bytes": 32027,
+   "sha256_16": "484ad2111336204f"
+  },
+  {
+   "path": "文档/文件清单.txt",
+   "bytes": 8492,
+   "sha256_16": "bdb4d607fc28d49b"
+  },
+  {
+   "path": "文档/碳舵-CarbonHelm-功能纲目-给队友-20261223.md",
+   "bytes": 29658,
+   "sha256_16": "49388a6a98eedf33"
+  },
+  {
+   "path": "文档/碳舵数据库技术手册.md",
+   "bytes": 1126919,
+   "sha256_16": "70d95d5d3deba615"
+  },
+  {
+   "path": "文档/碳舵计算引擎技术手册.md",
+   "bytes": 102293,
+   "sha256_16": "e204fc4a8e355f0d"
+  },
+  {
+   "path": "环境自检.bat",
+   "bytes": 2538,
+   "sha256_16": "78b440b309817b70"
+  }
+ ]
+}
