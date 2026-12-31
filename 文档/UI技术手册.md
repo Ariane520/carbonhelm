@@ -878,18 +878,23 @@ function openDrawer(onExtracted) {
 
 **AI 失败不能让表单不可用**：抽屉关掉，表单照常填。
 
-### 9.4 API Key
+### 9.4 API Key 与接入方式（v2.10 起：服务端代理）
 
 ```js
-const KEY_STORAGE = 'carbonhelm.ai.key';
-
-function hasApiKey() {
-  try { return !!localStorage.getItem(KEY_STORAGE); } catch (e) { return false; }
+// ui/ai.js —— 配置优先级：localStorage 用户配置 > window.AI_CONFIG > 默认
+// 前端不含任何 Key：没有自备 Key 时，请求打到 proxyUrl（腾讯云函数 SCF 函数 URL）
+function hasOwnKey(cfg) { return !!(cfg.apiKey && String(cfg.apiKey).trim().length > 8); }
+function proxyUrlOf(cfg) {
+  const p = String(cfg.proxyUrl || '').trim();
+  return /^https?:\/\//i.test(p) ? p : '';
 }
-
-// 设置抽屉里填，带「测试连接」
-// 不写进代码、不进 git、不打进快照
+function useProxy(cfg) { return !hasOwnKey(cfg) && !!proxyUrlOf(cfg); }
 ```
+
+- 用户自己在「配置」里填 Key（存 localStorage）→ 直连 DeepSeek，请求带 `Authorization`；
+- 没填 Key 但配了 `proxyUrl` → POST 到云函数，**不带 Authorization**（Key 只在云函数环境变量里）；
+- 走代理时强制 `stream: false`（云函数整段返回 JSON），上游 body 原样透传；
+- 云函数另加：CORS 白名单、每 IP 限流、全局日配额、max_tokens 夹紧、模型白名单。
 
 **`file://` 下 CORS 可能被拦**：需实测 DeepSeek 是否放行 `Origin: null`。不支持则 AI 仅在 HTTP 服务器下可用——**这符合「必须有回退路径」原则**。
 
