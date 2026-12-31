@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="zh-CN" translate="no" class="notranslate">
+<head>
+<meta charset="utf-8">
+<meta name="google" content="notranslate">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>碳舵 CarbonHelm · 使用说明</title>
+<style>
+  :root{
+    --ink:#1a1a1a; --ink2:#4b5563; --ink3:#8b95a1;
+    --line:#e2e8f0; --bg:#ffffff; --soft:#f7f9fb;
+    --blue:#1f5f8b; --green:#2e7d32; --amber:#b45309; --red:#b91c1c;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; padding:0 0 80px;
+    font-family:"Microsoft YaHei","PingFang SC","Segoe UI",sans-serif;
+    font-size:15px; line-height:1.75; color:var(--ink); background:var(--soft);
+  }
+  .wrap{max-width:980px; margin:0 auto; padding:0 24px}
+  header{
+    background:linear-gradient(135deg,#1e293b,#0f172a);
+    color:#fff; padding:44px 0 36px; margin-bottom:32px;
+  }
+  header h1{margin:0 0 6px; font-size:30px; letter-spacing:.5px}
+  header .sub{color:#94a3b8; font-size:15px}
+  header .meta{margin-top:18px; color:#64748b; font-size:13px}
+  h2{
+    font-size:21px; margin:44px 0 14px; padding-bottom:8px;
+    border-bottom:2px solid var(--line); color:var(--blue);
+  }
+  h3{font-size:17px; margin:26px 0 10px; color:var(--ink)}
+  p{margin:10px 0}
+  code{
+    background:#eef2f7; padding:1px 6px; border-radius:4px;
+    font-family:Consolas,monospace; font-size:13.5px; color:#0f172a;
+  }
+  .card{
+    background:#fff; border:1px solid var(--line); border-radius:10px;
+    padding:20px 24px; margin:16px 0;
+  }
+  .steps{counter-reset:s; list-style:none; padding:0; margin:16px 0}
+  .steps > li{
+    counter-increment:s; position:relative;
+    padding:14px 16px 14px 56px; margin-bottom:12px;
+    background:#fff; border:1px solid var(--line); border-radius:8px;
+  }
+  .steps > li::before{
+    content:counter(s);
+    position:absolute; left:16px; top:14px;
+    width:26px; height:26px; line-height:26px; text-align:center;
+    background:var(--blue); color:#fff; border-radius:50%;
+    font-size:14px; font-weight:700;
+  }
+  .btn-demo{
+    display:inline-block; padding:2px 10px; margin:0 2px;
+    background:#1e293b; color:#fff; border-radius:5px;
+    font-size:13px; font-weight:600;
+  }
+  .btn-demo.light{
+    background:#fff; color:#1e293b; border:1px solid #cbd5e1;
+  }
+  table{width:100%; border-collapse:collapse; margin:14px 0; font-size:14px}
+  th,td{border:1px solid var(--line); padding:9px 12px; text-align:left; vertical-align:top}
+  th{background:#eef2f7; font-weight:600; color:var(--ink2)}
+  .tag{
+    display:inline-block; padding:1px 8px; border-radius:10px;
+    font-size:12px; font-weight:600;
+  }
+  .tag.ok{background:#e8f5e9; color:var(--green)}
+  .tag.warn{background:#fff4e5; color:var(--amber)}
+  .tag.bad{background:#fdecea; color:var(--red)}
+  .note{
+    border-left:4px solid var(--blue); background:#eff6fb;
+    padding:12px 18px; margin:16px 0; border-radius:0 6px 6px 0;
+  }
+  .note.warn{border-left-color:#f59e0b; background:#fffaeb}
+  .note.bad{border-left-color:#ef4444; background:#fef2f2}
+  .file{
+    display:inline-block; padding:3px 12px; background:#1e293b; color:#fff;
+    border-radius:6px; font-family:Consolas,monospace; font-size:14px;
+    font-weight:600;
+  }
+  .kbd{
+    display:inline-block; padding:1px 7px; border:1px solid #cbd5e1;
+    border-bottom-width:2px; border-radius:4px; background:#fff;
+    font-family:Consolas,monospace; font-size:13px;
+  }
+  .nav-map{
+    display:grid; grid-template-columns:repeat(auto-fill,minmax(190px,1fr));
+    gap:10px; margin:16px 0;
+  }
+  .nav-map div{
+    background:#fff; border:1px solid var(--line); border-radius:8px;
+    padding:12px 14px;
+  }
+  .nav-map b{display:block; font-size:15px; margin-bottom:2px}
+  .nav-map span{color:var(--ink2); font-size:13px}
+  footer{
+    margin-top:60px; padding-top:24px; border-top:1px solid var(--line);
+    color:var(--ink3); font-size:13px; text-align:center;
+  }
+  @media print{ body{background:#fff} header{background:#fff;color:#000;border-bottom:2px solid #000}
+    header .sub,header .meta{color:#555} }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <h1>碳舵 CarbonHelm</h1>
+    <div class="sub">面向中小船东的三轨碳合规决策台</div>
+    <div class="meta">使用说明 · 试验品 1 号 · 2026-12</div>
+  </div>
+</header>
+
+<div class="wrap">
+
+<!-- ============================================================ -->
+<h2>一、怎么打开</h2>
+
+<p>在这个文件夹里，找到一个叫 <span class="file">启动碳舵.bat</span> 的文件，<b>双击它</b>。</p>
+
+<ol class="steps">
+  <li>
+    <b>双击 <span class="file">启动碳舵.bat</span></b><br>
+    会闪过一个黑色命令行小窗，然后消失——这是正常的，它只是去叫浏览器。
+  </li>
+  <li>
+    <b>等 2—3 秒</b><br>
+    屏幕上出现一个<b>没有地址栏、没有标签页</b>的窗口，深色左侧栏 + 白色主区域。
+    这就是碳舵。
+  </li>
+  <li>
+    <b>第一次打开看到首页</b><br>
+    有欢迎语、三个使用场景卡片、合规倒计时。说明一切正常。
+  </li>
+</ol>
+
+<div class="note">
+  <b>为什么不用装东西？</b><br>
+  它是一个纯网页应用，数据、计算、界面全在这一个文件夹里。
+  不需要装 Node、不需要联网、不需要数据库。拷到任何一台 Windows 电脑上都能用。
+</div>
+
+<h3>如果窗口没出来</h3>
+
+<p>双击 <span class="file">环境自检.bat</span>，它会打印一份检查单：</p>
+
+<table>
+  <tr><th style="width:38%">检查项</th><th>显示 FOUND 就正常</th></tr>
+  <tr><td><code>index.html</code></td><td>主程序在不在</td></tr>
+  <tr><td><code>ui\ai-config.js</code></td><td>AI 助手的密钥在不在（没有也能用，只是 AI 要手动配）</td></tr>
+  <tr><td><code>assets\geo\ne_50m_land.js</code></td><td>世界地图底图在不在</td></tr>
+  <tr><td>Browsers detected</td><td>有没有找到 Edge / Chrome</td></tr>
+</table>
+
+<p>哪一项是 MISSING，就是那个文件丢了。全部 FOUND 但还是打不开，就<b>直接双击 <span class="file">index.html</span></b>——它一定会用你默认的浏览器打开。</p>
+
+<div class="note warn">
+  <b>两种打开方式的区别</b><br>
+  <b>启动碳舵.bat</b> → 无地址栏，像独立程序，适合演示。<br>
+  <b>直接双击 index.html</b> → 普通浏览器标签页，有地址栏。功能完全一样。
+</div>
+
+<!-- ============================================================ -->
+<h2>二、界面长什么样</h2>
+
+<p>窗口分三块：<b>左边深色竖栏</b>是导航，<b>顶部一条</b>是位置和语言，<b>中间大片白色</b>是内容。</p>
+
+<h3>左边竖栏（从上到下）</h3>
+
+<div class="nav-map">
+  <div><b>首页</b><span>总览、倒计时</span></div>
+  <div><b>1 算账</b><span>单航次 → 年度汇总</span></div>
+  <div><b>2 比方案</b><span>存方案、并排比、看差异</span></div>
+  <div><b>3 选履约</b><span>赤字、三选一、池化、建议</span></div>
+  <div><b>4 出报告</b><span>单船报告、对比报告、导出</span></div>
+  <div><b>5 辅助</b><span>合规日历、数据接口</span></div>
+  <div><b>⚓ 船队</b><span>多船汇总与船队报告</span></div>
+  <div><b>✦ AI 助手</b><span>用大白话解读结果</span></div>
+  <div><b>船型库…世界地图</b><span>数据库查询</span></div>
+</div>
+
+<h3>右上角</h3>
+
+<table>
+  <tr><td style="width:26%"><span class="btn-demo light">中</span> <span class="btn-demo light">EN</span></td>
+      <td>切语言。中文 / English。</td></tr>
+  <tr><td><span class="btn-demo light">?</span></td>
+      <td>帮助。弹出当前页面的说明。</td></tr>
+  <tr><td>灰底圆角标签</td>
+      <td>数据版本号，如 <code>2026-12-04</code>。</td></tr>
+</table>
+
+<!-- ============================================================ -->
+<h2>三、第一次用，照这个顺序走一遍</h2>
+
+<p>大约 5 分钟，走完就能看到整套系统的能力。</p>
+
+<h3>第 1 步 · 算一笔账</h3>
+
+<ol class="steps">
+  <li>点左边 <b>「1 算账」</b>。默认就停在「单航次」页。</li>
+  <li>中间有三个下拉：<b>船型</b>、<b>吨位</b>、<b>航线</b>。不用改，用默认的「集装箱船 232,606 DWT · 上海→鹿特丹」就很好。</li>
+  <li>往下滚，能看到三块并排的卡片：<b>EU ETS</b>、<b>FuelEU</b>、<b>CII</b>。数字是实时算的，你改任何一个下拉它立刻变。</li>
+  <li>再往下，有一个 <b>「时间分解」</b> 表——告诉你这一趟里多少小时在海上、多少小时在等运河。</li>
+  <li>点上方标签 <b>「计算轨迹」</b>，能看到每个数字是怎么来的：用了什么公式、吃了哪些输入。</li>
+</ol>
+
+<div class="note">
+  <b>这一步已经验证了什么</b><br>
+  船舶参数推算、航线几何、洋流季风修正、三轨计算、计算轨迹——整条链都跑通了。
+</div>
+
+<h3>第 2 步 · 算一年，再换成 LNG 比比看</h3>
+
+<ol class="steps">
+  <li>点上方标签 <b>「年度汇总」</b>。</li>
+  <li>表格里会有一行航次。把<b>次数</b>改成 <code>12</code>，<b>燃料</b>保持 <code>vlsfo</code>。</li>
+  <li>点右边 <span class="btn-demo">开始汇总</span>。下面出现年度三轨结果。</li>
+  <li>现在去左边点 <b>「2 比方案」</b>，再点上方 <b>「方案库」</b>，点 <span class="btn-demo">保存当前结果</span>，起名「基准」。</li>
+  <li>回到「1 算账」→「年度汇总」，把<b>燃料</b>改成 <code>lng_diesel</code>，再点一次汇总，再存一个方案叫「换 LNG」。</li>
+  <li>去 <b>「2 比方案」→「并排对比」</b>，左右各选一个方案。中间会出现一张对比表，标出哪边更优。</li>
+</ol>
+
+<h3>第 3 步 · 看赤字，看三条路，看池化</h3>
+
+<ol class="steps">
+  <li>点 <b>「3 选履约」</b>。第一页「赤字计算」显示三轨各自差多少、折成多少钱。</li>
+  <li>点上方 <b>「② 三选一」</b>。三张卡片：<b>交罚金</b> / <b>换燃料</b> / <b>池化</b>。
+      每张都写了成本、耗时、能否从源头解决。</li>
+  <li>留意最下面那段话——<b>「三条路各有取舍，引擎不替你选」</b>。这是设计立场：
+      它只摆事实，不替你做决定。</li>
+  <li>点 <b>「③ 池化优化」</b>。默认是「本船 + 一艘假想的盈余船」。
+      你会看到分配表、三条法规约束的检查结果、以及节省了多少钱。</li>
+</ol>
+
+<h3>第 4 步 · 出一份报告</h3>
+
+<ol class="steps">
+  <li>点 <b>「4 出报告」</b>。右边是一份 A4 排版的报告预览。</li>
+  <li>左边有章节列表，点任一章节会跳到对应页。</li>
+  <li>点上方 <b>「③ 导出中心」</b>。三种格式：
+      <span class="btn-demo">打印 / 存 PDF</span>
+      <span class="btn-demo">下载 HTML</span>
+      <span class="btn-demo">下载 CSV</span>
+  </li>
+  <li>「下载 CSV」直接把数据存成 Excel 能开的表格，带中文 BOM，不乱码。</li>
+</ol>
+
+<h3>第 5 步 · 试试船队</h3>
+
+<ol class="steps">
+  <li>点左边 <b>「⚓ 船队」</b>。已经有一个 4 艘船的示例队。</li>
+  <li>点 <span class="btn-demo">重新计算</span>，下面出现整队汇总：
+      总成本、船队强度、逐船明细、池化可行性。</li>
+  <li>点右下 <span class="btn-demo">船队汇总报告 →</span>，得到一份 5 页的队级报告。</li>
+</ol>
+
+<h3>第 6 步 · 问 AI</h3>
+
+<ol class="steps">
+  <li>点左边 <b>「✦ AI 助手」</b>。</li>
+  <li>左边一栏是 <b>「AI 看到的数据」</b>——它列出了发给 AI 的每一个字段。
+      你可以拿它核对 AI 说的每个数字。</li>
+  <li>右边有四个预设问题，点任一个。或者自己在下面输入框里问。</li>
+  <li>AI 的回答会逐字打出来。它<b>只解读，不计算</b>，也不会替你选方案。</li>
+</ol>
+
+<!-- ============================================================ -->
+<h2>四、各个按钮是干什么的</h2>
+
+<table>
+  <tr><th style="width:26%">按钮</th><th>在哪</th><th>做什么</th></tr>
+  <tr><td><span class="btn-demo">开始汇总</span></td><td>1 算账 · 年度汇总</td>
+      <td>把表格里的航次累加成年度结果</td></tr>
+  <tr><td><span class="btn-demo">保存当前结果</span></td><td>2 比方案 · 方案库</td>
+      <td>把当前输入存成一个方案，最多 50 个</td></tr>
+  <tr><td><span class="btn-demo">对比</span></td><td>2 比方案 · 并排对比</td>
+      <td>把两个方案逐项摊开对照</td></tr>
+  <tr><td><span class="btn-demo">选这个</span></td><td>3 选履约 · 三选一</td>
+      <td>记录你的选择。<b>它不会改变任何计算</b>，只是记事本</td></tr>
+  <tr><td><span class="btn-demo">重新计算</span></td><td>船队</td>
+      <td>把队里所有船重算一遍再汇总</td></tr>
+  <tr><td><span class="btn-demo">下载 CSV</span></td><td>4 出报告 · 导出中心</td>
+      <td>导出数据表，Excel 直接打开</td></tr>
+  <tr><td><span class="btn-demo light">? </span></td><td>右上角</td>
+      <td>看当前页的说明</td></tr>
+</table>
+
+<!-- ============================================================ -->
+<h2>五、数据存在哪、会不会丢</h2>
+
+<div class="card">
+  <p><b>存在你的浏览器里</b>（技术名叫 <code>localStorage</code>），不联网、不上传、不进任何服务器。</p>
+  <p>所以：</p>
+  <ul>
+    <li><span class="tag ok">安全</span> 断网也能用，别人看不到你的数据</li>
+    <li><span class="tag warn">注意</span> 换个浏览器就看不到之前存的方案</li>
+    <li><span class="tag warn">注意</span> 清浏览器缓存会把存的方案一起清掉</li>
+    <li><span class="tag bad">风险</span> 本系统没有「导出全部方案」的功能，
+      重要数据请用「4 出报告 → 导出中心」存成文件</li>
+  </ul>
+</div>
+
+<!-- ============================================================ -->
+<h2>六、常见问题</h2>
+
+<h3>Q1：双击 .bat 后黑窗一闪就没了，什么也没发生</h3>
+<p>说明它去叫浏览器了，但浏览器可能被系统拦了。先跑 <span class="file">环境自检.bat</span> 看浏览器检测项；或者直接双击 <span class="file">index.html</span>。</p>
+
+<h3>Q2：Edge 被拉起来了，但我只看到浏览器主页，没有碳舵界面</h3>
+
+<p>说明启动器传给浏览器的地址没被正确解析，<code>--app</code> 参数被丢弃了。</p>
+
+<p><b>最常见的原因</b>：文件夹放在<b>中文路径</b>下。浏览器对
+<code>file:///E:/中文路径/index.html</code> 这种未编码的地址会解析失败，
+于是退化成「打开新标签页」—— 你看到的就是主页。</p>
+
+<p><b>本版已修</b>：启动器改成了 <span class="file">启动碳舵.bat</span> +
+<code>launch.ps1</code> 两层，由 PowerShell 负责把中文路径转成
+<code>%E5%AD%A6...</code> 这种百分号编码再交给浏览器。
+如果还是这样，用下面任意一种：</p>
+
+<ul>
+  <li>双击 <span class="file">启动碳舵-兼容模式.bat</span> —— 直接开 index.html，一定有界面</li>
+  <li>双击 <span class="file">index.html</span> —— 效果同上</li>
+</ul>
+
+<h3>Q3：窗口打开了，但是一片白</h3>
+<p>按 <span class="kbd">F5</span> 刷新。还是白的话，按 <span class="kbd">F12</span> 打开开发者工具，看 Console 里有没有红字，把红字截图发给我。</p>
+
+<h3>Q4：AI 助手说「未配置 Key」</h3>
+<p>包里已经带了 Key。如果显示未配置，说明 <code>ui\ai-config.js</code> 丢了——
+跑一次 <span class="file">环境自检.bat</span> 确认。也可以点 AI 页右上角的 <span class="btn-demo light">配置</span> 手填一个。</p>
+
+<h3>Q5：AI 不回话，一直「正在生成」</h3>
+<p>AI 需要联网（其他功能都不需要）。检查网络。如果网络正常还不行，可能是 Key 额度用完了。</p>
+
+<h3>Q6：世界地图是黑的，只有航线没有陆地</h3>
+<p>底图文件 <code>assets\geo\ne_50m_land.js</code>（1.4 MB）丢了。
+它是懒加载的，进地图页时才读。跑 <span class="file">环境自检.bat</span> 确认。</p>
+
+<h3>Q7：报告预览里表格没边框、卡片是竖排的</h3>
+<p>说明 <code>src\print.css</code> 没加载。这个文件在 <code>src\</code> 文件夹里，检查它还在不在。</p>
+
+<h3>Q8：数字看起来不对</h3>
+<p>先确认你输入的是<b>哪种燃料</b>、<b>哪一年的规则</b>。EU ETS 的纳入比例按年不同
+（2024 年 40%、2025 年 70%、2026 年起 100%），FuelEU 的限值也每五年收紧一次。
+同样一条船，换个年份数字就不同，这是规则本身的性质。</p>
+
+<p>如果确认输入无误还是觉得不对，点「计算轨迹」看每一步的公式与输入，
+或者去「5 辅助 → 数据接口」看敏感度分析。</p>
+
+<!-- ============================================================ -->
+<h2>七、这个包里都有什么</h2>
+
+<table>
+  <tr><th style="width:30%">文件 / 文件夹</th><th>说明</th></tr>
+  <tr><td><span class="file">启动碳舵.bat</span></td><td><b>双击这个启动</b></td></tr>
+  <tr><td><span class="file">launch.ps1</span></td><td>启动器实际逻辑（负责把中文路径转百分号编码），不用管它</td></tr>
+  <tr><td><span class="file">启动碳舵-兼容模式.bat</span></td><td>主启动器不灵时用，直接开 index.html</td></tr>
+  <tr><td><span class="file">index.html</span></td><td>主程序（也可以直接双击）</td></tr>
+  <tr><td><span class="file">环境自检.bat</span></td><td>打不开时跑它，看哪个文件缺了</td></tr>
+  <tr><td><span class="file">使用说明.html</span></td><td>就是本文件</td></tr>
+  <tr><td><code>ui\</code></td><td>界面：29 个视图、样式、语言包</td></tr>
+  <tr><td><code>engine\</code></td><td>计算引擎：23 个模块</td></tr>
+  <tr><td><code>src\</code></td><td>数据库（13 张表）与打印样式</td></tr>
+  <tr><td><code>assets\geo\</code></td><td>世界地图底图（1.4 MB）</td></tr>
+  <tr><td><code>文档\</code></td><td>技术手册、接口契约、数据清单</td></tr>
+  <tr><td><span class="file">README.md</span></td><td>给技术人员的架构说明</td></tr>
+</table>
+
+<div class="note">
+  <b>想拷给别人？</b><br>
+  整个文件夹拷过去就行，不用装任何东西。对方电脑上有 Edge 或 Chrome 就能用。
+</div>
+
+<h2>八、情景假设与市场行情（2026-12-23 新增）</h2>
+<p>这两样都是 2026-12 新增的，不影响原来任何算法。</p>
+<h3>1）情景假设（高级 · 可选，默认全关）</h3>
+<p>在「1 算账 → 单航次」和「年度汇总」页上，有一块「情景假设（高级 · 可选）」：</p>
+<ul>
+<li><b>海况</b>：正常 / 稍差（+5% 油耗）/ 恶劣（+10% 油耗）</li>
+<li><b>港口拥堵等待</b>：0—30 天（+ 等泊油耗）</li>
+<li><b>船体污损 / 主机衰减</b>：×1.00 ~ ×1.15</li>
+</ul>
+<p><b>默认全关</b>——不动它，结果与常规计算完全一致。启用后这些假设会计入计算，并写进「假设披露」和提示里。</p>
+<h3>2）市场行情（碳价 / 油价）</h3>
+<ul>
+<li>顶栏有一个小徽章：<code>市场 EUA €xx · 月-日</code>，鼠标悬停可见来源</li>
+<li>双击 <span class="file">刷新市场行情.bat</span> → 联网抓最新行情 → 写进 <code>src\live-market.js</code></li>
+<li>抓不到不要紧：自动回退内置的静态参考价</li>
+<li>报告「三、计算口径」会写明：这次计算用的碳价 / 油价是哪天的、来自哪个来源</li>
+</ul>
+
+<footer>
+  碳舵 CarbonHelm · 试验品 1 号 · 达飞杯参赛作品<br>
+  本说明最后更新：2026-12-23
+</footer>
+
+</div>
+</body>
+</html>
