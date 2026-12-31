@@ -150,7 +150,7 @@
 <table>
   <tr><th style="width:38%">检查项</th><th>显示 FOUND 就正常</th></tr>
   <tr><td><code>index.html</code></td><td>主程序在不在</td></tr>
-  <tr><td><code>ui\ai-config.js</code></td><td>AI 助手的密钥在不在（没有也能用，只是 AI 要手动配）</td></tr>
+  <tr><td><code>ui\ai-config.js</code></td><td>AI 助手的接入配置在不在（里面是云端代理地址 proxyUrl；没有也可手填自己的 Key）</td></tr>
   <tr><td><code>assets\geo\ne_50m_land.js</code></td><td>世界地图底图在不在</td></tr>
   <tr><td>Browsers detected</td><td>有没有找到 Edge / Chrome</td></tr>
 </table>
@@ -332,11 +332,12 @@
 <p>按 <span class="kbd">F5</span> 刷新。还是白的话，按 <span class="kbd">F12</span> 打开开发者工具，看 Console 里有没有红字，把红字截图发给我。</p>
 
 <h3>Q4：AI 助手说「未配置 Key」</h3>
-<p>包里已经带了 Key。如果显示未配置，说明 <code>ui\ai-config.js</code> 丢了——
-跑一次 <span class="file">环境自检.bat</span> 确认。也可以点 AI 页右上角的 <span class="btn-demo light">配置</span> 手填一个。</p>
+<p>AI 走服务端代理：<code>ui\ai-config.js</code> 里的 <code>proxyUrl</code> 指向云端中转函数，前端不含任何 Key。
+显示未配置，多半是 <code>ui\ai-config.js</code> 丢了——跑一次 <span class="file">环境自检.bat</span> 确认。
+也可以点 AI 页右上角的 <span class="btn-demo light">配置</span> 填自己的 DeepSeek Key 直接用。</p>
 
 <h3>Q5：AI 不回话，一直「正在生成」</h3>
-<p>AI 需要联网（其他功能都不需要）。检查网络。如果网络正常还不行，可能是 Key 额度用完了。</p>
+<p>AI 需要联网（其他功能都不需要）。网络正常还不行，可能是云端代理暂时不通、或当日额度用完，稍后再试。</p>
 
 <h3>Q6：世界地图是黑的，只有航线没有陆地</h3>
 <p>底图文件 <code>assets\geo\ne_50m_land.js</code>（1.4 MB）丢了。

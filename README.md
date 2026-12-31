@@ -58,21 +58,20 @@ AI 只做一件事：**把引擎算好的结果翻译成人话**。
 它不参与任何计算。系统提示词里明确禁止它自己算、自己编、自己估。
 界面上左边那张「AI 看到的数据」列出了发给模型的每一个字段，你可以逐项核对它说的每个数字。
 
-**开箱即用**
+**接入方式：服务端代理，前端零 Key**
 
-`ui/ai-config.js` 里已经预置了 Key，双击 `index.html` 就能直接问。
-换机器也好用——拷过去就行，不用再配置。
+`ui/ai-config.js` 里**不含任何 Key**（`apiKey: ''`），只填了一个 `proxyUrl` ——
+指向腾讯云函数 SCF 的「函数 URL」。请求链路：
 
-**代价（知情接受）**
+    浏览器（本站，无 Key）  --POST-->  云函数（环境变量 DEEPSEEK_API_KEY）  -->  api.deepseek.com
 
-这是纯前端应用，任何能打开页面的人按 F12 看网络请求头，都能拿到这个 Key。
-请**不要把这个包上传到公开仓库或公开网盘**。要去掉 Key 的话：
+所以这份代码、这个仓库可以**公开托管**（GitHub Pages 就是这样），按 F12 也找不到 Key。
 
-1. 在 `tools/pack_release.py` 的 `DENY_NAMES` 里加回 `"ai-config.js"`
-2. `.gitignore` 里加回 `ui/ai-config.js`
-3. 已泄露的 Key 去 DeepSeek 控制台吊销重发
-
-**想用自己的 Key**：界面「智能助手 → 配置」填一个，存在本机浏览器里，优先级高于文件里的。
+- 云函数自带：CORS 白名单（只放行本站与 file:// 的 null）、每 IP 限流 8 次/分 · 60 次/天、
+  全局日配额、max_tokens 夹紧（≤1600）、消息数与总字符上限；
+- 云函数代码与部署步骤：`ai-proxy/index.py` 与 `ai-proxy/README.md`（项目交付附件）；
+- **想用自己的 Key**：界面「智能助手 → 配置」填一个，存在本机浏览器里，直连 DeepSeek（不走代理）；
+- 本地双击 `index.html`（`file://`）同样能用：云函数的 CORS 白名单里放行了 `Origin: null`。
 
 ---
 
@@ -140,9 +139,9 @@ py -3.12 tools\deep_check.py
 
 ## 提交 / 演示前请检查
 
-- [x] `ui/ai-config.js` **已按你的要求打进包**（含真实 Key）
-- [ ] 别把这个包传到公开仓库 / 公开网盘
-- [ ] 演示机没网也行：AI 之外的 27 个视图全部离线可用
+- [x] `ui/ai-config.js` **不含任何 Key**（`apiKey: ''`，`proxyUrl` 指向服务端代理）
+- [x] 本包可公开托管（GitHub Pages 就是）；Key 只在云函数的 `DEEPSEEK_API_KEY` 环境变量里
+- [ ] 演示机没网也行：AI 之外的 27 个视图全部离线可用（AI 需联网 + 代理可用）
 
 ---
 

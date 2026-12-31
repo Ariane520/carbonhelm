@@ -107,11 +107,12 @@
   A 按 F5 刷新。还白就按 F12 看 Console 里的红字
 
   Q AI 说「未配置 Key」
-  A 包里已经带了 Key。显示未配置说明 ui\ai-config.js 丢了，
-    跑 环境自检.bat 确认；也可点 AI 页右上「配置」手填
+  A AI 走服务端代理（ui\ai-config.js 里 proxyUrl 指向云端函数，前端不含任何 Key）。
+    显示未配置，多半是 ui\ai-config.js 丢了——跑 环境自检.bat 确认；
+    也可点 AI 页右上「配置」填自己的 DeepSeek Key 直接用
 
-  Q AI 一直「正在生成」
-  A AI 需要联网，其他功能都不需要。检查网络或 Key 额度
+  Q AI 一直「正在生成」或报错
+  A AI 需要联网，其他功能都不需要。若是代理暂时不通、或当日额度用完，稍后再试
 
   Q 世界地图只有航线没有陆地
   A 底图 assets\geo\ne_50m_land.js（1.4 MB）丢了
